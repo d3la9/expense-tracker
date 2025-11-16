@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %}Login{% endblock %}
+
+{% block content %}
+<div class="login-container card">
+    <h2>Expense Tracker</h2>
+    <form method="POST">
+        <input type="text" name="username" placeholder="Username" required>
+        <input type="password" name="password" placeholder="Password" required>
+        <div class="actions">
+            <button type="submit" name="action" value="login" class="btn-primary">Login</button>
+            <button type="submit" name="action" value="signup" class="btn-primary">Sign Up</button>
+        </div>
+    </form>
+</div>
+{% endblock %}

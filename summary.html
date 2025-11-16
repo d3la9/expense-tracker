@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}Expense Summary{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+    <h2>Expense Summary for {{ session.username }}</h2>
+    <div class="card total-spending">
+        <h3>Total Spending</h3>
+        <p>{{ total }} Ksh</p>
+    </div>
+
+    <div class="expenses-table card">
+        <h3>Expenses by Category</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Category</th>
+                    <th>Total Amount (Ksh)</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in summary %}
+                <tr>
+                    <td>{{ row[0] }}</td>
+                    <td>{{ row[1] }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <a href="/dashboard" class="btn-primary">Back to Dashboard</a>
+</div>
+{% endblock %}

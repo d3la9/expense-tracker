@@ -1,0 +1,176 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<!-- ---------------------------
+     TOP NAVIGATION
+--------------------------- -->
+<div class="top-nav">
+    <a href="/dashboard" class="btn-top">Dashboard</a>
+    <a href="/summary" class="btn-top">Summary</a>
+    <a href="/logout" class="btn-top">Logout</a>
+</div>
+
+<div class="dashboard-container">
+
+    <!-- Welcome & Summary Cards -->
+    <div class="dashboard-header">
+        <h2>Welcome, {{ session.username }}!</h2>
+        <div class="card total-spending">
+            <h3>Total Spending</h3>
+            <p>{{ total }} Ksh</p>
+        </div>
+        <div class="card category-count">
+            <h3>Total Categories</h3>
+            <p>{{ rows | map(attribute=1) | unique | list | length }}</p>
+        </div>
+        <div class="card total-expenses">
+            <h3>Total Expenses</h3>
+            <p>{{ rows|length }}</p>
+        </div>
+    </div>
+
+    <!-- Summary Page Button -->
+    <div style="margin:10px 0;">
+        <a href="/summary" class="btn-primary">View Summary</a>
+    </div>
+
+    <!-- Add Expense Form -->
+    <div class="add-expense card">
+        <h3>Add Expense</h3>
+        <form method="POST" action="/add_expense">
+            <input type="number" step="0.01" name="amount" placeholder="Amount" required>
+            <input type="text" name="category" placeholder="Category" required>
+            <button type="submit" class="btn-primary">Add</button>
+        </form>
+    </div>
+
+    <!-- Expenses Table -->
+    <div class="expenses-table card">
+        <h3>Your Expenses</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Amount (Ksh)</th>
+                    <th>Category</th>
+                    <th>Date</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in rows %}
+                <tr>
+                    <td>{{ row[0] }}</td>
+                    <td>{{ row[1] }}</td>
+                    <td>{{ row[2] }}</td>
+                    <td>
+                        <a href="/edit_expense/{{ row[3] }}" class="btn-primary">Edit</a>
+                        <a href="/delete_expense/{{ row[3] }}" class="delete-btn">Delete</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Expenses Chart -->
+    <div class="expenses-chart card">
+        <h3>Expenses by Category</h3>
+        <canvas id="expenseChart"></canvas>
+    </div>
+</div>
+
+<!-- Floating Chatbot -->
+<div class="floating-chatbot" id="userChatbot">
+    <div class="chatbot-header" id="userChatbotToggle">💬 Chatbot</div>
+    <div class="chatbot-body" style="display: none;">
+        <div id="userChatReplies" class="chat-replies"></div>
+        <input type="text" id="userChatMsg" placeholder="Ask me about your expenses...">
+        <button id="userSendChat" class="btn-primary">Send</button>
+    </div>
+</div>
+
+<!-- Chart.js + Chatbot Script -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    // ---------------------------
+    // Chart for User Expenses
+    // ---------------------------
+    const ctx = document.getElementById("expenseChart");
+    if(ctx) {
+        const data = {};
+        {% for row in rows %}
+        if(data["{{ row[1] }}"] === undefined) { data["{{ row[1] }}"] = 0; }
+        data["{{ row[1] }}"] += {{ row[0] }};
+        {% endfor %}
+
+        new Chart(ctx, {
+            type: 'pie',
+            data: {
+                labels: Object.keys(data),
+                datasets: [{
+                    label: 'Expenses by Category',
+                    data: Object.values(data),
+                    backgroundColor: [
+                        'rgba(255, 99, 132, 0.7)',
+                        'rgba(54, 162, 235, 0.7)',
+                        'rgba(255, 206, 86, 0.7)',
+                        'rgba(75, 192, 192, 0.7)',
+                        'rgba(153, 102, 255, 0.7)',
+                        'rgba(255, 159, 64, 0.7)'
+                    ],
+                    borderWidth: 1
+                }]
+            },
+            options: { responsive: true }
+        });
+    }
+
+    // ---------------------------
+    // Floating Chatbot Toggle
+    // ---------------------------
+    const chatbotToggle = document.getElementById("userChatbotToggle");
+    const chatbotBody = document.querySelector("#userChatbot .chatbot-body");
+    chatbotToggle.addEventListener("click", () => {
+        chatbotBody.style.display = chatbotBody.style.display === "none" ? "flex" : "none";
+    });
+
+    // ---------------------------
+    // Chatbot Send Message
+    // ---------------------------
+    const sendBtn = document.getElementById("userSendChat");
+    const chatInput = document.getElementById("userChatMsg");
+    const chatReplies = document.getElementById("userChatReplies");
+
+    const sendMessage = () => {
+        const msg = chatInput.value.trim();
+        if(msg === "") return;
+
+        const p = document.createElement("p");
+        p.textContent = "💬 " + msg;
+        chatReplies.appendChild(p);
+
+        fetch("/chatbot", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ msg: msg })
+        })
+        .then(res => res.json())
+        .then(data => {
+            const reply = document.createElement("p");
+            reply.textContent = "🤖 " + data.reply;
+            chatReplies.appendChild(reply);
+            chatReplies.scrollTop = chatReplies.scrollHeight;
+            chatInput.value = "";
+        });
+    };
+
+    sendBtn.addEventListener("click", sendMessage);
+    chatInput.addEventListener("keypress", function(e) {
+        if(e.key === "Enter") sendMessage();
+    });
+});
+</script>
+{% endblock %}

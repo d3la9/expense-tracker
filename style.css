@@ -1,0 +1,327 @@
+/* ---------------------------
+   GLOBAL STYLES
+--------------------------- */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    background: #f4f7fc;
+    color: #333;
+}
+
+h2, h3 {
+    color: #2c3e50;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* ---------------------------
+   LOGIN PAGE
+--------------------------- */
+.login-container {
+    max-width: 400px;
+    margin: 80px auto;
+    padding: 30px;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+.login-container h2 {
+    margin-bottom: 20px;
+    font-size: 28px;
+}
+
+.login-container input[type="text"],
+.login-container input[type="password"] {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+.login-container .actions {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 15px;
+}
+
+.login-container button {
+    flex: 1;
+    padding: 10px;
+    margin: 0 5px;
+    border: none;
+    border-radius: 6px;
+    background: #2575fc;
+    color: #fff;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.login-container button:hover {
+    background: #6a11cb;
+}
+
+/* ---------------------------
+   TOP NAVIGATION
+--------------------------- */
+.top-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    gap: 15px; /* spacing between buttons */
+    padding: 10px 20px;
+    background: #2575fc;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    z-index: 1000;
+    border-radius: 0 0 10px 10px;
+}
+
+.top-nav .btn-top {
+    padding: 8px 15px;
+    border-radius: 6px;
+    background: rgba(255,255,255,0.1);
+    color: #fff;
+    font-weight: bold;
+    transition: background 0.3s, transform 0.2s;
+    text-decoration: none;
+}
+
+.top-nav .btn-top:hover {
+    background: rgba(255,255,255,0.3);
+    transform: translateY(-2px);
+}
+
+/* ---------------------------
+   DASHBOARD CONTAINER
+--------------------------- */
+.dashboard-container {
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 100px 20px 20px 20px; /* added top padding for fixed navbar */
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+}
+
+.dashboard-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* ---------------------------
+   CARDS
+--------------------------- */
+.card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    transition: transform 0.2s;
+    text-align: center;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card h3 {
+    margin: 0 0 10px 0;
+    font-size: 18px;
+}
+
+.card p {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+/* Card Colors */
+.card.total-users { background: linear-gradient(135deg, #ff7e5f, #feb47b); color: #fff; }
+.card.total-expenses { background: linear-gradient(135deg, #43cea2, #185a9d); color: #fff; }
+.card.category-count { background: linear-gradient(135deg, #ff512f, #dd2476); color: #fff; }
+.card.total-spending { background: linear-gradient(135deg, #6a11cb, #2575fc); color: #fff; }
+
+/* ---------------------------
+   BUTTONS
+--------------------------- */
+button, .btn-primary {
+    background: #2575fc;
+    color: #fff;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+button:hover, .btn-primary:hover {
+    background: #6a11cb;
+}
+
+.reset-btn { background-color: #4CAF50; color: #fff; }
+.delete-btn { background-color: #f44336; color: #fff; }
+
+table tbody tr td a:hover {
+    opacity: 0.85;
+    transition: 0.2s;
+}
+
+/* ---------------------------
+   FORM INPUTS
+--------------------------- */
+input[type="number"],
+input[type="text"],
+input[type="password"] {
+    padding: 8px;
+    margin: 5px 0;
+    width: calc(100% - 18px);
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+.add-expense form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.add-expense input {
+    flex: 1;
+    min-width: 120px;
+}
+
+/* ---------------------------
+   TABLE
+--------------------------- */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+table thead {
+    background: #2575fc;
+    color: #fff;
+}
+
+table th, table td {
+    padding: 10px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+table tbody tr:nth-child(even) {
+    background: #f1f3f6;
+}
+
+table tbody tr:hover {
+    background: #dfe6f0;
+}
+
+/* ---------------------------
+   CHARTS
+--------------------------- */
+canvas {
+    max-width: 100% !important;
+    height: auto !important;
+}
+
+/* ---------------------------
+   FLOATING USER CHATBOT
+--------------------------- */
+#userChatbot, #adminChatbot {
+    position: fixed;
+    bottom: 20px;
+    width: 300px;
+    max-width: 90%;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+    font-size: 14px;
+    z-index: 9999;
+    background: #fff;
+}
+
+#userChatbot { right: 20px; }
+#adminChatbot { left: 20px; }
+
+#userChatbot .chatbot-header, #adminChatbot .chatbot-header {
+    background: #2575fc;
+    color: #fff;
+    padding: 10px;
+    cursor: pointer;
+    font-weight: bold;
+    text-align: center;
+}
+
+#adminChatbot .chatbot-header {
+    background: #43cea2;
+}
+
+#userChatbot .chatbot-body, #adminChatbot .chatbot-body {
+    display: flex;
+    flex-direction: column;
+    padding: 10px;
+}
+
+#userChatbot input[type="text"], #adminChatbot input[type="text"] {
+    margin-top: 10px;
+    padding: 8px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+#userChatbot button, #adminChatbot button {
+    margin-top: 5px;
+    background-color: #4CAF50;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    padding: 8px 12px;
+    cursor: pointer;
+}
+
+#userChatbot .chat-replies, #adminChatbot .chat-replies {
+    max-height: 200px;
+    overflow-y: auto;
+    margin-bottom: 5px;
+}
+
+#userChatbot .chat-replies p, #adminChatbot .chat-replies p {
+    margin: 5px 0;
+    padding: 5px 10px;
+    background: #f1f3f6;
+    border-radius: 5px;
+}
+
+/* Scrollbar styling for chatbots */
+#userChatbot .chat-replies::-webkit-scrollbar,
+#adminChatbot .chat-replies::-webkit-scrollbar {
+    width: 6px;
+}
+
+#userChatbot .chat-replies::-webkit-scrollbar-thumb,
+#adminChatbot .chat-replies::-webkit-scrollbar-thumb {
+    background: #2575fc;
+    border-radius: 3px;
+}
+
+/* ---------------------------
+   RESPONSIVE
+--------------------------- */
+@media screen and (min-width: 768px) {
+    .dashboard-container { grid-template-columns: 1fr 1fr; }
+    .dashboard-header { flex-wrap: nowrap; }
+    .login-container { margin: 100px auto; padding: 40px; }
+    .add-expense form { gap: 15px; }
+    .top-nav { justify-content: flex-start; }
+}
